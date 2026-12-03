@@ -395,7 +395,9 @@ export type VizKind =
   | "postfixEval"
   | "infixPostfix"
   | "linkedList"
-  | "circularQueue";
+  | "circularQueue"
+  | "heap"
+  | "graphTraversal";
 
 export interface VizBlock {
   type: "viz";
@@ -418,6 +420,97 @@ export interface QuizRefBlock {
   quizSlug: string;
 }
 
+/* ------------------------------------------------------------------ */
+/* Mind map — interactive chapter map (DSA 2.0)                       */
+/* ------------------------------------------------------------------ */
+
+/** A single mini-quiz question shown inside a node's side panel. */
+export interface MindMapQuizQ {
+  q: string;
+  options: string[];
+  /** Index of the correct option */
+  answer: number;
+  why: string;
+}
+
+/** One synced-highlight step: which code line is active + what happens. */
+export interface CodeStep {
+  /** 1-based line index into MindMapCode.lines */
+  line: number;
+  note: string;
+}
+
+export interface MindMapCode {
+  /** Bar title, e.g. "Push (array)" */
+  title?: string;
+  /** Filename chip, e.g. "stack.c" */
+  file?: string;
+  lines: string[];
+  /** Playable steps; omit for a static listing */
+  steps?: CodeStep[];
+  /** Attribution line when the snippet is adapted from an external repo. */
+  credit?: string;
+}
+
+/**
+ * Calculator kinds rendered by <MindCalculator />. Each is a small live
+ * widget driven by user inputs; defaults come from the node's data.
+ */
+export type CalculatorKind =
+  | "structSize" // C data-type byte sizes (course conventions)
+  | "growth" // n vs log2 n vs n^2 vs n log n operation counts
+  | "postfixEval" // step-by-step postfix evaluation with a stack
+  | "decToBin" // decimal to binary via repeated division (stack use)
+  | "queueIndex" // circular queue front/rear/count/full/empty status
+  | "llHop" // linked-list hop counter (no random access)
+  | "treeCapacity" // levels L <-> 2^L - 1 nodes / log2(N+1) levels
+  | "logCompare" // linked list vs balanced tree worst-case search visits
+  | "bstSearch" // BST search path + comparison count vs linear search
+  | "balanceFactor" // BF = hL - hR with verdict + rotation case
+  | "heapIndex" // parent / left / right / leaf-status of an array index
+  | "sortOps" // n^2 vs n log n comparisons + bubble passes/swaps
+  | "hashMod" // key % tableSize with synonym collision check
+  | "graphStats" // complete-graph edges, max spanning trees n^(n-2), degree
+  | "dllSize"; // doubly vs singly linked list node bytes
+
+export interface MindMapPanel {
+  /** The ONLY paragraph allowed: short, italic, plain prose. */
+  note?: string;
+  /** Short bullet points; may carry <b> and <code> inline HTML. */
+  points?: string[];
+  /** Reuse of an existing step-player visualisation. */
+  viz?: { kind: VizKind; caption?: string };
+  /** Live calculator with user inputs. */
+  calc?: { kind: CalculatorKind; hint?: string };
+  /** C snippet with synced line highlight + play controls. */
+  code?: MindMapCode;
+  /** Complexity / reference table. */
+  complexity?: { head: string[]; rows: string[][]; caption?: string };
+  /** Worked examples (mono numbers welcome). */
+  examples?: string[];
+  /** Common mistakes / exam traps. */
+  mistakes?: string[];
+  /** 2-4 quick-check questions. */
+  quiz?: MindMapQuizQ[];
+}
+
+/** One node of the chapter mind map (level derives from nesting depth). */
+export interface MindMapSpecNode {
+  id: string;
+  label: string;
+  children?: MindMapSpecNode[];
+  panel?: MindMapPanel;
+}
+
+export interface MindMapBlock {
+  type: "mindmap";
+  /** Chapter title node; topics nest one level down. */
+  root: MindMapSpecNode;
+  alt: string;
+  /** Optional hint line above the map (toolbar shows it on mobile). */
+  hint?: string;
+}
+
 export type Block =
   | HeadingBlock
   | ParagraphBlock
@@ -434,7 +527,8 @@ export type Block =
   | AsciiBlock
   | VizBlock
   | FlashcardsBlock
-  | QuizRefBlock;
+  | QuizRefBlock
+  | MindMapBlock;
 
 /* ------------------------------------------------------------------ */
 /* Chapters & quizzes                                                  */

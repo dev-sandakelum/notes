@@ -1,4 +1,5 @@
 import dsaBook from "./books/dsa/book";
+import dsa2Book from "./books/dsa-2/book";
 import oopBook from "./books/oop/book";
 import oodBook from "./books/ood/book";
 import misBook from "./books/mis/book";
@@ -20,6 +21,36 @@ import dsa_ch_12_sorting_algorithms from "./books/dsa/chapters/12-sorting-algori
 import dsa_ch_13_hashing from "./books/dsa/chapters/13-hashing";
 import dsa_ch_14_master_cheat_sheet from "./books/dsa/chapters/14-master-cheat-sheet";
 import dsa_ch_15_final_practice_exam from "./books/dsa/chapters/15-final-practice-exam";
+import dsa2_ch_03_stacks from "./books/dsa-2/chapters/03-stacks";
+import dsa2_q_03_stacks from "./books/dsa-2/quizzes/03-stacks";
+import dsa2_ch_01_introduction_to_dsa from "./books/dsa-2/chapters/01-introduction-to-dsa";
+import dsa2_ch_02_algorithms_and_complexity from "./books/dsa-2/chapters/02-algorithms-and-complexity";
+import dsa2_ch_04_queues from "./books/dsa-2/chapters/04-queues";
+import dsa2_ch_05_linked_lists_singly from "./books/dsa-2/chapters/05-linked-lists-singly";
+import dsa2_ch_06_linked_lists_doubly_circular from "./books/dsa-2/chapters/06-linked-lists-doubly-circular";
+import dsa2_ch_07_trees_and_binary_trees from "./books/dsa-2/chapters/07-trees-and-binary-trees";
+import dsa2_ch_08_tree_traversals from "./books/dsa-2/chapters/08-tree-traversals";
+import dsa2_ch_09_binary_search_trees from "./books/dsa-2/chapters/09-binary-search-trees";
+import dsa2_ch_10_avl_and_red_black_trees from "./books/dsa-2/chapters/10-avl-and-red-black-trees";
+import dsa2_ch_11_heaps_and_heap_sort from "./books/dsa-2/chapters/11-heaps-and-heap-sort";
+import dsa2_ch_12_sorting_algorithms from "./books/dsa-2/chapters/12-sorting-algorithms";
+import dsa2_ch_13_hashing from "./books/dsa-2/chapters/13-hashing";
+import dsa2_ch_14_graphs from "./books/dsa-2/chapters/14-graphs";
+import dsa2_ch_15_master_cheat_sheet from "./books/dsa-2/chapters/15-master-cheat-sheet";
+import dsa2_q_01_introduction_to_dsa from "./books/dsa-2/quizzes/01-introduction-to-dsa";
+import dsa2_q_02_algorithms_and_complexity from "./books/dsa-2/quizzes/02-algorithms-and-complexity";
+import dsa2_q_04_queues from "./books/dsa-2/quizzes/04-queues";
+import dsa2_q_05_linked_lists_singly from "./books/dsa-2/quizzes/05-linked-lists-singly";
+import dsa2_q_06_linked_lists_doubly_circular from "./books/dsa-2/quizzes/06-linked-lists-doubly-circular";
+import dsa2_q_07_trees_and_binary_trees from "./books/dsa-2/quizzes/07-trees-and-binary-trees";
+import dsa2_q_08_tree_traversals from "./books/dsa-2/quizzes/08-tree-traversals";
+import dsa2_q_09_binary_search_trees from "./books/dsa-2/quizzes/09-binary-search-trees";
+import dsa2_q_10_avl_and_red_black_trees from "./books/dsa-2/quizzes/10-avl-and-red-black-trees";
+import dsa2_q_11_heaps_and_heap_sort from "./books/dsa-2/quizzes/11-heaps-and-heap-sort";
+import dsa2_q_12_sorting_algorithms from "./books/dsa-2/quizzes/12-sorting-algorithms";
+import dsa2_q_13_hashing from "./books/dsa-2/quizzes/13-hashing";
+import dsa2_q_14_graphs from "./books/dsa-2/quizzes/14-graphs";
+import dsa2_q_15_master_cheat_sheet from "./books/dsa-2/quizzes/15-master-cheat-sheet";
 import oop_ch_01_introduction_to_oop from "./books/oop/chapters/01-introduction-to-oop";
 import oop_ch_02_classes_and_objects from "./books/oop/chapters/02-classes-and-objects";
 import oop_ch_03_this_static_and_memory from "./books/oop/chapters/03-this-static-and-memory";
@@ -172,6 +203,7 @@ import type { BookMeta, ChapterData, QuizData } from "./types";
 
 export const books: BookMeta[] = [
   dsaBook,
+  dsa2Book,
   oopBook,
   oodBook,
   misBook,
@@ -196,6 +228,21 @@ const chapterRegistry = new Map<string, ChapterData>([
   ["/dsa/13-hashing", dsa_ch_13_hashing],
   ["/dsa/14-master-cheat-sheet", dsa_ch_14_master_cheat_sheet],
   ["/dsa/15-final-practice-exam", dsa_ch_15_final_practice_exam],
+  ["/dsa-2/03-stacks", dsa2_ch_03_stacks],
+  ["/dsa-2/01-introduction-to-dsa", dsa2_ch_01_introduction_to_dsa],
+  ["/dsa-2/02-algorithms-and-complexity", dsa2_ch_02_algorithms_and_complexity],
+  ["/dsa-2/04-queues", dsa2_ch_04_queues],
+  ["/dsa-2/05-linked-lists-singly", dsa2_ch_05_linked_lists_singly],
+  ["/dsa-2/06-linked-lists-doubly-circular", dsa2_ch_06_linked_lists_doubly_circular],
+  ["/dsa-2/07-trees-and-binary-trees", dsa2_ch_07_trees_and_binary_trees],
+  ["/dsa-2/08-tree-traversals", dsa2_ch_08_tree_traversals],
+  ["/dsa-2/09-binary-search-trees", dsa2_ch_09_binary_search_trees],
+  ["/dsa-2/10-avl-and-red-black-trees", dsa2_ch_10_avl_and_red_black_trees],
+  ["/dsa-2/11-heaps-and-heap-sort", dsa2_ch_11_heaps_and_heap_sort],
+  ["/dsa-2/12-sorting-algorithms", dsa2_ch_12_sorting_algorithms],
+  ["/dsa-2/13-hashing", dsa2_ch_13_hashing],
+  ["/dsa-2/14-graphs", dsa2_ch_14_graphs],
+  ["/dsa-2/15-master-cheat-sheet", dsa2_ch_15_master_cheat_sheet],
   ["/oop/01-introduction-to-oop", oop_ch_01_introduction_to_oop],
   ["/oop/02-classes-and-objects", oop_ch_02_classes_and_objects],
   ["/oop/03-this-static-and-memory", oop_ch_03_this_static_and_memory],
@@ -270,6 +317,21 @@ const chapterRegistry = new Map<string, ChapterData>([
 ]);
 
 const quizRegistry = new Map<string, QuizData>([
+  ["/dsa-2/03-stacks", dsa2_q_03_stacks],
+  ["/dsa-2/01-introduction-to-dsa", dsa2_q_01_introduction_to_dsa],
+  ["/dsa-2/02-algorithms-and-complexity", dsa2_q_02_algorithms_and_complexity],
+  ["/dsa-2/04-queues", dsa2_q_04_queues],
+  ["/dsa-2/05-linked-lists-singly", dsa2_q_05_linked_lists_singly],
+  ["/dsa-2/06-linked-lists-doubly-circular", dsa2_q_06_linked_lists_doubly_circular],
+  ["/dsa-2/07-trees-and-binary-trees", dsa2_q_07_trees_and_binary_trees],
+  ["/dsa-2/08-tree-traversals", dsa2_q_08_tree_traversals],
+  ["/dsa-2/09-binary-search-trees", dsa2_q_09_binary_search_trees],
+  ["/dsa-2/10-avl-and-red-black-trees", dsa2_q_10_avl_and_red_black_trees],
+  ["/dsa-2/11-heaps-and-heap-sort", dsa2_q_11_heaps_and_heap_sort],
+  ["/dsa-2/12-sorting-algorithms", dsa2_q_12_sorting_algorithms],
+  ["/dsa-2/13-hashing", dsa2_q_13_hashing],
+  ["/dsa-2/14-graphs", dsa2_q_14_graphs],
+  ["/dsa-2/15-master-cheat-sheet", dsa2_q_15_master_cheat_sheet],
   ["/dsa/02-introduction-to-dsa", dsa_q_02_introduction_to_dsa],
   ["/dsa/03-algorithms-and-complexity", dsa_q_03_algorithms_and_complexity],
   ["/dsa/04-stacks", dsa_q_04_stacks],

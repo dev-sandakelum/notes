@@ -223,6 +223,22 @@ export const PLAYER_REGISTRY: PlayerEntry[] = [
     kind: "parabola",
     load: () => import("./parabola-viz").then((m) => m.ParabolaViz),
   },
+  {
+    slug: "heap-sort",
+    title: "Heap & heap sort player",
+    chapterHref: "/notes/dsa-2/11-heaps-and-heap-sort",
+    chapterLabel: "DSA 2.0 · Chapter 11 Heaps",
+    kind: "heap",
+    load: () => import("./heap-viz").then((m) => m.HeapViz),
+  },
+  {
+    slug: "graph-traversal",
+    title: "BFS & DFS traversal player",
+    chapterHref: "/notes/dsa-2/14-graphs",
+    chapterLabel: "DSA 2.0 · Chapter 14 Graphs",
+    kind: "graphTraversal",
+    load: () => import("./graph-viz").then((m) => m.GraphViz),
+  },
 ];
 
 export const PLAYER_BY_SLUG: ReadonlyMap<string, PlayerEntry> = new Map(

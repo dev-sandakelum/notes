@@ -5,10 +5,10 @@ import type { EconChartSpec } from "@/content/types";
  */
 
 /* ------------------------------------------------------------------ */
-/* Total utility & marginal utility — the water/thirst story           */
+/* Total utility & marginal utility · the water/thirst story           */
 /* ------------------------------------------------------------------ */
 
-/** MU of successive glasses (utils) — matches the quiz explanation. */
+/** MU of successive glasses (utils); matches the quiz explanation. */
 export const MU_VALUES = [10, 8, 6, 4, 2, 0, -2];
 
 /** TU = cumulative MU: 10, 18, 24, 28, 30, 30, 28. */
@@ -18,7 +18,7 @@ export const TU_VALUES = MU_VALUES.reduce<number[]>((acc, mu, i) => {
 }, []);
 
 const tuMax = Math.max(...TU_VALUES); // 30
-const tuMaxUnit = MU_VALUES.indexOf(0) + 1; // 6 — TU peaks where MU = 0 (TU is flat at 30 across units 5–6)
+const tuMaxUnit = MU_VALUES.indexOf(0) + 1; // 6: TU peaks where MU = 0 (TU is flat at 30 across units 5–6)
 
 export const TU_MU_CHART: EconChartSpec = {
   id: "tu-mu",
@@ -64,7 +64,7 @@ export const TU_MU_CHART: EconChartSpec = {
     { label: "TU (glasses 1–7)", value: TU_VALUES.join(", ") },
     { label: "TU maximum", value: `${tuMax} utils at glass ${tuMaxUnit}, exactly where MU = 0` },
     { label: "Beyond saturation", value: "glass 7 has MU = −2 → TU falls from 30 to 28 (disutility)" },
-    { label: "Law of diminishing MU", value: "each extra glass adds less satisfaction — why demand curves slope down" },
+    { label: "Law of diminishing MU", value: "each extra glass adds less satisfaction, which is why demand curves slope down" },
   ],
   caption: `The water-thirst story with numbers: MU = ${MU_VALUES.join(", ")} utils, so TU = ${TU_VALUES.join(", ")}. Total utility peaks at ${tuMax} utils with the ${tuMaxUnit}th glass (MU = 0) and falls to 28 when the 7th glass gives −2 utils (disutility). A rational consumer stops at MU = 0 even for a free good.`,
 };
@@ -143,7 +143,7 @@ export const BUSINESS_CYCLE_CHART: EconChartSpec = {
   ],
   tableRows: [
     { label: "Long-run trend", value: "trend(t) = 100 × 1.04^t (4% growth per year)" },
-    { label: "Actual GDP", value: "trend × (1 + 0.05·sin(2πt/8)) — cycle of ±5%, 8-year period" },
+    { label: "Actual GDP", value: "trend × (1 + 0.05·sin(2πt/8)): cycle of ±5%, 8-year period" },
     { label: "Peak, Year 2", value: `index ${peak1.toFixed(1)} = ${CYCLE.trend(peak1T).toFixed(1)} × 1.05` },
     { label: "Trough, Year 6", value: `index ${trough.toFixed(1)} = ${CYCLE.trend(troughT).toFixed(1)} × 0.95` },
     { label: "Peak, Year 10", value: `index ${peak2.toFixed(1)} = ${CYCLE.trend(peak2T).toFixed(1)} × 1.05` },

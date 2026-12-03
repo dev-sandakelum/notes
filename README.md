@@ -2,13 +2,15 @@
 
 An "Ultra-Stable Digital Book" web app built from the interactive HTML lecture
 notes in [dev-sandakelum/trash](https://github.com/dev-sandakelum/trash).
-Seven complete course books — 86 chapters, 686 quiz questions, 194 flashcards,
-8 interactive visualizations — statically generated and rendered in a flat,
-hairline, editorial paper aesthetic.
+Eight complete course books — 101 chapters, 776 quiz questions, 194 flashcards,
+23 interactive visualizations plus a full mind-map edition of the DSA course —
+statically generated and rendered in a flat, hairline, editorial paper
+aesthetic.
 
 | Course | Book | Dept |
 |---|---|---|
 | ICT2113 | Data Structures & Algorithms | DICT |
+| ICT2113 | DSA 2.0 (interactive mind maps) | DICT |
 | ICT2122 | Object Oriented Programming | DICT |
 | ICT2142 | E-Business Systems | DICT |
 | ICT2152 | Object Oriented Analysis & Design | DICT |

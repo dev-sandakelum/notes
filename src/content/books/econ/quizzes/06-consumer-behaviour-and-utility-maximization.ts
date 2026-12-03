@@ -68,7 +68,7 @@ const quiz: QuizData = {
         "4A + 2B (Rs. 26 spent, TU 62)"
       ],
       "answer": 3,
-      "explanation": "The MU-per-rupee ranking path stops at 3A + 3B (TU 60, Rs. 2 unspent), but 4A + 2B spends the full Rs. 26 and yields TU = 46 + 16 = 62 > 60 — the 4th A (MU 6) adds more than the 3rd B (MU 4). Always check bundles that exhaust the budget."
+      "explanation": "The MU-per-rupee ranking path stops at 3A + 3B (TU 60, Rs. 2 unspent), but 4A + 2B spends the full Rs. 26 and yields TU = 46 + 16 = 62 > 60; the 4th A (MU 6) adds more than the 3rd B (MU 4). Always check bundles that exhaust the budget."
     },
     {
       "prompt": "7. A consumer stops buying a free good when:",
