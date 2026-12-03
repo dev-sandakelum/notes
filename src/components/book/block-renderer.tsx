@@ -8,6 +8,7 @@ import { QuizTeaser } from "@/components/book/quiz-drawer";
 import { Flashcards } from "@/components/book/flashcards";
 import { Reveal } from "@/components/book/reveal";
 import { LazyViz } from "@/components/viz/lazy";
+import { LazyMindMap } from "@/components/mindmap/lazy";
 import { TreeDiagram } from "@/components/book/tree-diagram";
 import { EconChart } from "@/components/econ/econ-chart";
 import { normalizeSvg } from "@/components/book/normalize-svg";
@@ -528,6 +529,15 @@ export function BlockRenderer({
             );
           case "viz":
             return <LazyViz key={i} kind={b.kind} caption={b.caption} />;
+          case "mindmap":
+            return (
+              <LazyMindMap
+                key={i}
+                root={b.root}
+                alt={b.alt}
+                hint={b.hint}
+              />
+            );
           case "flashcards":
             return (
               <details

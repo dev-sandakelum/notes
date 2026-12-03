@@ -3,7 +3,7 @@ import type { EconChartSpec } from "@/content/types";
 /**
  * Government-intervention charts (Lesson 04 / Tutorial 04).
  *
- * All geometry is derived from the equations below — every equilibrium,
+ * All geometry is derived from the equations below; every equilibrium,
  * shortage, surplus, tax wedge and welfare area is computed here and
  * re-verified by the unit tests, so the drawing, the data table and the
  * caption can never disagree.
@@ -26,7 +26,7 @@ export const BASE_MARKET = {
 export const BASE_EQ = { q: 50, p: 10 };
 
 /* ------------------------------------------------------------------ */
-/* 1. Buffer stock — the flagship "everything computed" chart           */
+/* 1. Buffer stock · the flagship "everything computed" chart           */
 /* ------------------------------------------------------------------ */
 
 /**
@@ -176,9 +176,9 @@ export const BUFFER_STOCK_CHART: EconChartSpec = {
     { label: "Bad-harvest supply (short run)", value: "Q = 70 (perfectly inelastic)" },
     { label: "Good-harvest supply (short run)", value: "Q = 180 (perfectly inelastic)" },
     { label: "Target price", value: `TP = Rs ${BUFFER_STOCK.tp} → quantity on demand = ${bsQtp}` },
-    { label: "Bad harvest, no action", value: `E bad = (${BUFFER_STOCK.qBad}, Rs ${bsPbad}) — price above TP` },
+    { label: "Bad harvest, no action", value: `E bad = (${BUFFER_STOCK.qBad}, Rs ${bsPbad}) · price above TP` },
     { label: "Release from store", value: `${BUFFER_STOCK.qBad} + ${BUFFER_STOCK.release} = ${bsQtp} → price back to TP = Rs ${BUFFER_STOCK.tp}` },
-    { label: "Good harvest, no action", value: `E good = (${BUFFER_STOCK.qGood}, Rs ${bsPgood}) — price below TP` },
+    { label: "Good harvest, no action", value: `E good = (${BUFFER_STOCK.qGood}, Rs ${bsPgood}) · price below TP` },
     { label: "Buy up into store", value: `${BUFFER_STOCK.qGood} − ${BUFFER_STOCK.buyUp} = ${bsQtp} → price back to TP = Rs ${BUFFER_STOCK.tp}` },
   ],
   caption: `Buffer stock in action (short-run harvest supply is perfectly inelastic). Demand is Q = 320 − 10P. After a bad harvest the market sits at E bad = (${BUFFER_STOCK.qBad}, Rs ${bsPbad}), above the target price; the government releases ${BUFFER_STOCK.release} units, so quantity moves to Q TP = ${BUFFER_STOCK.qBad} + ${BUFFER_STOCK.release} = ${bsQtp}, where demand meets TP = Rs ${BUFFER_STOCK.tp}. After a good harvest the market sits at E good = (${BUFFER_STOCK.qGood}, Rs ${bsPgood}), below target; the government buys up ${BUFFER_STOCK.buyUp} units, so consumers buy Q TP = ${BUFFER_STOCK.qGood} − ${BUFFER_STOCK.buyUp} = ${bsQtp} and the price rises back to Rs ${BUFFER_STOCK.tp}. Either way the market clears at (${bsQtp}, Rs ${BUFFER_STOCK.tp}).`,
@@ -186,7 +186,7 @@ export const BUFFER_STOCK_CHART: EconChartSpec = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 2. Price ceiling (maximum price) — Lesson 04 Q1 numbers             */
+/* 2. Price ceiling (maximum price) · Lesson 04 Q1 numbers             */
 /* ------------------------------------------------------------------ */
 
 const cPmax = 8;
@@ -228,11 +228,11 @@ export const PRICE_CEILING_CHART: EconChartSpec = {
     { label: "At Rs 8", value: `Qd = ${cQd}, Qs = ${cQs} → shortage = ${cShortage} units (only ${cQs} trade)` },
     { label: "Black-market price", value: `P where Qd = ${cQs}: 100 − 5P = ${cQs} → Rs ${cBlackMarket}` },
   ],
-  caption: `A maximum price of Rs ${cPmax} in the market Qd = 100 − 5P, Qs = 5P (equilibrium E = (${BASE_EQ.q}, Rs ${BASE_EQ.p})): supply contracts to Qs = ${cQs} while demand expands to Qd = ${cQd}, creating a shortage of ${cShortage} units — rationing, queues, and a possible black market at Rs ${cBlackMarket} (the price at which buyers would take all ${cQs} units).`,
+  caption: `A maximum price of Rs ${cPmax} in the market Qd = 100 − 5P, Qs = 5P (equilibrium E = (${BASE_EQ.q}, Rs ${BASE_EQ.p})): supply contracts to Qs = ${cQs} while demand expands to Qd = ${cQd}, creating a shortage of ${cShortage} units: rationing, queues, and a possible black market at Rs ${cBlackMarket} (the price at which buyers would take all ${cQs} units).`,
 };
 
 /* ------------------------------------------------------------------ */
-/* 3. Price floor (minimum price) — Lesson 04 Q2 numbers               */
+/* 3. Price floor (minimum price) · Lesson 04 Q2 numbers               */
 /* ------------------------------------------------------------------ */
 
 const fMin = 12;
@@ -275,7 +275,7 @@ export const PRICE_FLOOR_CHART: EconChartSpec = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 4. Consumer & producer surplus — Tutorial 04-I Q1 (corrected)       */
+/* 4. Consumer & producer surplus · Tutorial 04-I Q1 (corrected)       */
 /* ------------------------------------------------------------------ */
 
 /**
@@ -283,7 +283,7 @@ export const PRICE_FLOOR_CHART: EconChartSpec = {
  * Equilibrium: 840 = 6P → P0 = 140, Q0 = 160.
  * Intercepts: demand 180, supply 60.
  * CS = ½·160·(180−140) = 3,200  ·  PS = ½·160·(140−60) = 6,400
- * (The notes previously printed 32,000 / 64,000 / 96,000 — a 10× slip.)
+ * (The notes previously printed 32,000 / 64,000 / 96,000, a 10× slip.)
  */
 export const CSPS = {
   qd: (p: number) => 720 - 4 * p,
@@ -345,7 +345,7 @@ export const CONSUMER_PRODUCER_SURPLUS_CHART: EconChartSpec = {
     { label: "Producer surplus", value: `PS = ½ × ${vQ0} × (${vP0} − ${vPsInt}) = Rs ${vPS.toLocaleString("en-US")}` },
     { label: "Total surplus", value: `CS + PS = Rs ${vTS.toLocaleString("en-US")} (maximised at equilibrium)` },
   ],
-  caption: `Consumer and producer surplus at equilibrium in the vegetable market (Qd = 720 − 4P, Qs = −120 + 2P): E = (Q0 = ${vQ0}, P0 = Rs ${vP0}). CS = ½ × ${vQ0} × (${vPdInt} − ${vP0}) = Rs ${vCS.toLocaleString("en-US")} and PS = ½ × ${vQ0} × (${vP0} − ${vPsInt}) = Rs ${vPS.toLocaleString("en-US")}, so total surplus is Rs ${vTS.toLocaleString("en-US")} — the competitive equilibrium maximises it.`,
+  caption: `Consumer and producer surplus at equilibrium in the vegetable market (Qd = 720 − 4P, Qs = −120 + 2P): E = (Q0 = ${vQ0}, P0 = Rs ${vP0}). CS = ½ × ${vQ0} × (${vPdInt} − ${vP0}) = Rs ${vCS.toLocaleString("en-US")} and PS = ½ × ${vQ0} × (${vP0} − ${vPsInt}) = Rs ${vPS.toLocaleString("en-US")}, so total surplus is Rs ${vTS.toLocaleString("en-US")} · the competitive equilibrium maximises it.`,
 };
 
 /* ------------------------------------------------------------------ */
@@ -432,16 +432,16 @@ export const DWL_MAX_PRICE_CHART: EconChartSpec = {
     { label: "Market", value: "Qd = 100 − 5P, Qs = 5P → E = (50, Rs 10)" },
     { label: "Maximum price", value: `Rs ${wPmax} → only Qs = ${wQ1} units trade` },
     { label: "Buyers' valuation of the last unit", value: `Pd(${wQ1}) = 20 − 0.2 × ${wQ1} = Rs ${wPd}` },
-    { label: "A — transfer to buyers", value: `${wQ1} × (${wP0} − ${wPmax}) = Rs ${wA}` },
-    { label: "B — lost consumer surplus", value: `½ × (${wQ0} − ${wQ1}) × (${wPd} − ${wP0}) = Rs ${wB}` },
-    { label: "C — lost producer surplus", value: `½ × (${wQ0} − ${wQ1}) × (${wP0} − ${wPmax}) = Rs ${wC}` },
+    { label: "A · transfer to buyers", value: `${wQ1} × (${wP0} − ${wPmax}) = Rs ${wA}` },
+    { label: "B · lost consumer surplus", value: `½ × (${wQ0} − ${wQ1}) × (${wPd} − ${wP0}) = Rs ${wB}` },
+    { label: "C · lost producer surplus", value: `½ × (${wQ0} − ${wQ1}) × (${wP0} − ${wPmax}) = Rs ${wC}` },
     { label: "Deadweight loss", value: `DWL = B + C = ½ × (${wQ0} − ${wQ1}) × (${wPd} − ${wPmax}) = Rs ${wDWL}` },
   ],
   caption: `Deadweight loss of the Rs ${wPmax} ceiling: only Q1 = ${wQ1} units trade. Buyers who still buy gain area A = ${wQ1} × (${wP0} − ${wPmax}) = Rs ${wA}, but society loses triangles B = Rs ${wB} and C = Rs ${wC}, so DWL = ½ × (${wQ0} − ${wQ1}) × (${wPd} − ${wPmax}) = Rs ${wDWL}. Consumers who cannot buy lose B; producers lose A + C = Rs ${wA + wC}.`,
 };
 
 /* ------------------------------------------------------------------ */
-/* 6. Per-unit tax — Lesson 04 Q3 / quiz numbers                        */
+/* 6. Per-unit tax · Lesson 04 Q3 / quiz numbers                        */
 /* ------------------------------------------------------------------ */
 
 /**
@@ -538,7 +538,7 @@ export const PER_UNIT_TAX_CHART: EconChartSpec = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 7. Per-unit subsidy — Tutorial 04-II Q2 numbers                      */
+/* 7. Per-unit subsidy · Tutorial 04-II Q2 numbers                      */
 /* ------------------------------------------------------------------ */
 
 /**

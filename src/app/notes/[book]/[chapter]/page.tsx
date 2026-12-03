@@ -52,6 +52,9 @@ export default async function ChapterPage({
   const quizRef = chapter.blocks.find(
     (b): b is QuizRefBlock => b.type === "quiz"
   );
+  /* Mind map chapters (DSA 2.0) need the full article width for the map
+     canvas; reading chapters keep the capped column + TOC rail. */
+  const hasMindmap = chapter.blocks.some((b) => b.type === "mindmap");
   const quiz = quizRef ? getQuiz(bookSlug, quizRef.quizSlug) ?? null : null;
   // Exam chapters keep the quiz inline in the reading flow; every other kind
   // (topic / cheatsheet) moves it into the right-side quiz drawer.
@@ -76,7 +79,13 @@ export default async function ChapterPage({
     <main className="mx-auto w-full max-w-[1280px] px-4 pt-8 pb-24 sm:px-6 lg:px-8">
       {/* pb-24: bottom clearance so the last content (prev/next cards) can
           scroll clear of the mobile quiz FAB (fixed bottom-right, xl:hidden). */}
-      <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_220px]">
+      <div
+        className={
+          hasMindmap
+            ? "grid gap-4"
+            : "grid gap-8 xl:grid-cols-inmax(0,1fr)_220px]"
+        }
+      >
         <article className="min-w-0">
           {/* Chapter header */}
           <header className="mb-8 border-b border-hairline pb-6">
@@ -128,7 +137,7 @@ export default async function ChapterPage({
           </header>
 
           {/* Content — ~960px reading column; tables/diagrams use the full width */}
-          <div className="max-w-[60rem]">
+          <div className={hasMindmap ? "w-full" : "max-w-[60rem]"}>
             <BlockRenderer
               blocks={chapter.blocks}
               quiz={isExam ? quiz : null}

@@ -19,7 +19,7 @@ import type {
 /* ------------------------------------------------------------------ */
 
 export function fmtNum(v: number, maxDecimals = 2): string {
-  if (!Number.isFinite(v)) return "—";
+  if (!Number.isFinite(v)) return "–";
   const r = Math.round(v * 10 ** maxDecimals) / 10 ** maxDecimals;
   return String(r);
 }

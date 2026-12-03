@@ -58,5 +58,5 @@ export const MARKET_EQUILIBRIUM_CHART: EconChartSpec = {
     { label: `At P = ${lowP} (below P0)`, value: `Qd = ${lowQd} > Qs = ${lowQs} → shortage (excess demand) = ${shortage} units → price rises` },
     { label: `At P = ${highP} (above P0)`, value: `Qs = ${highQs} > Qd = ${highQd} → surplus (excess supply) = ${surplus} units → price falls` },
   ],
-  caption: `Market equilibrium: demand Qd = 100 − 10P (exactly the schedule table) meets supply Qs = −25 + 15P at E = (Q0 = ${eqQ}, P0 = Rs ${eqP}). At P = ${lowP} quantity demanded (${lowQd}) exceeds quantity supplied (${lowQs}) — a shortage of ${shortage} units pushes the price up; at P = ${highP} quantity supplied (${highQs}) exceeds quantity demanded (${highQd}) — a surplus of ${surplus} units pushes the price down. Only at P0 is there no tendency for price to change.`,
+  caption: `Market equilibrium: demand Qd = 100 − 10P (exactly the schedule table) meets supply Qs = −25 + 15P at E = (Q0 = ${eqQ}, P0 = Rs ${eqP}). At P = ${lowP} quantity demanded (${lowQd}) exceeds quantity supplied (${lowQs}): a shortage of ${shortage} units pushes the price up; at P = ${highP} quantity supplied (${highQs}) exceeds quantity demanded (${highQd}): a surplus of ${surplus} units pushes the price down. Only at P0 is there no tendency for price to change.`,
 };

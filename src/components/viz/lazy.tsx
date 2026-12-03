@@ -55,6 +55,10 @@ const registry: Record<VizKind, React.ComponentType<{ caption?: string }>> = {
   circularQueue: dynamic(() =>
     import("./circular-queue-player").then((m) => m.CircularQueuePlayer)
   ),
+  heap: dynamic(() => import("./heap-viz").then((m) => m.HeapViz)),
+  graphTraversal: dynamic(() =>
+    import("./graph-viz").then((m) => m.GraphViz)
+  ),
 };
 
 /**
